@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+data/last-good.json
+data/last-good.tmp
+sheets.json
