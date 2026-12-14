@@ -1,127 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yarrow | Handcrafted Headless Guitars</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yarrow Designs</title>
+<meta name="description" content="Guitars and keyboards. Build log by Yarrow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="app">
+  <header class="bar">
+    <span class="mark"></span>
+    <a class="brand" href="#"><i></i>Yarrow Designs</a>
+    <nav class="tabs" id="tabs" aria-label="filter builds"></nav>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
 
-    <!-- Nav -->
-    <header class="nav-header">
-        <div class="container nav-container">
-            <a href="#" class="logo">YARROW</a>
-            <nav class="nav-links">
-                <a href="#philosophy">Philosophy</a>
-                <a href="#portfolio">Portfolio</a>
-                <a href="#commission" class="btn-nav">Commission</a>
-            </nav>
-        </div>
-    </header>
+<!-- All page markup lives here as real HTML; app.js only clones, fills and wires it. -->
+<template id="tpl-tab">
+  <a class="tab" href="#"><i></i><span></span></a>
+</template>
 
-    <!-- hero -->
-    <section class="hero">
-        
-        <div class="hero-image-placeholder">
-            <span>[ HERO IMAGE: Cinematic wide shot, guitar stretching left, empty space on right for text ]</span>
-            <img src="images/guitar_on_bench.png" alt="guitar on the bench">
-        </div>
-        
-        <div class="hero-overlay"></div>
-        
-        <div class="hero-content">
-            <h1 class="hero-title">Modern Form.<br>Ancient Soul.</h1>
-            <p class="hero-subtitle">Handcrafted headless electric guitars, shaped by hand tools and rooted in the forests of Tatarstan.</p>
-            <a href="#commission" class="btn-primary">Begin Your Commission</a>
-        </div>
-    </section>
+<template id="tpl-home">
+  <h1 class="page"></h1>
+  <p class="lede">Tinkered designs.</p>
+  <div class="home">
+    <div class="list"></div>
+    <aside class="pv panel">
+      <div class="phead"><span class="pn"></span><span class="pk"></span></div>
+      <div class="pbody">
+        <div class="fig"><img alt="" decoding="async"><div class="ph"></div><i class="ld" aria-hidden="true"><b></b><b></b><b></b></i></div>
+        <div class="kv"><span>type</span><span class="vt"></span></div>
+        <div class="kv"><span>date</span><span class="vd"></span></div>
+      </div>
+    </aside>
+  </div>
+</template>
 
-    <!-- philosophy -->
-    <section id="philosophy" class="section philosophy">
-        <div class="container philosophy-grid">
-            <div class="philosophy-text">
-                <h2 class="section-title">The Hand Tool Approach</h2>
-                <p class="section-lead">At Yarrow, the router and the CNC take a backseat to the chisel, the plane, and the scraper.</p>
-                <p>We believe that the connection between the luthier's hand and the wood imparts a resonance that machines cannot replicate. Every bevel is felt, every contour is sculpted by touch. This is slow craftsmanship for the modern player.</p>
-            </div>
-            <div class="philosophy-image">
-                <div class="img-placeholder">
-                    <img src="images/handplane.jpg" alt="handplane shaving">
-                </div>
-            </div>
-        </div>
-    </section>
+<template id="tpl-row">
+  <a class="row">
+    <span class="th"><img alt="" loading="lazy" decoding="async"><i class="ld" aria-hidden="true"><b></b><b></b><b></b></i></span>
+    <span class="k"></span>
+    <span class="n"></span>
+    <span class="t"></span>
+    <span class="d"></span>
+    <span class="b"></span>
+  </a>
+</template>
 
-    <!-- portfolio -->
-    <section id="portfolio" class="section portfolio-section">
-        <div class="container">
-            <h2 class="section-title text-center">The Portfolio</h2>
-            <p class="section-lead text-center">Modern headless designs, reimagined.</p>
-            <div class="portfolio-grid">
-                <div class="portfolio-item large">
-                    <img src="images/design1.png" alt="guitar 1">
-                    <div class="portfolio-overlay"><h3>Model I</h3><p>White Oak / Maple</p></div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/tele_model1.png" alt="telecaster 1">
-                    <div class="portfolio-overlay"><h3>Model I</h3><p>White Oak / Maple</p></div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/strat_model2.png" alt="stratocaster 1">
-                    <div class="portfolio-overlay"><h3>Model II</h3><p>Elm / Rosewood</p></div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/bass_model3.png" alt="bass">
-                    <div class="portfolio-overlay"><h3>Model III </h3><p>Plum / Ebony</p></div>
-                </div>
-            </div>
+<template id="tpl-dir">
+  <h1 class="page"></h1>
+  <section class="spec">
+    <div>
+      <div class="fig" tabindex="0">
+        <img alt="" decoding="async">
+        <div class="ph"></div>
+        <i class="ld" aria-hidden="true"><b></b><b></b><b></b></i>
+      </div>
+      <div class="cap"><span>wire</span><span>solid</span></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="phead"><span class="pt"></span><span class="pd"></span></div>
+        <div class="pbody">
+          <p class="blurb"></p>
+          <p class="description"></p>
+          <div class="kvs"></div>
+          <div class="pips" role="img"></div>
         </div>
-    </section>
+      </div>
+      <h2 class="head">Sources</h2>
+      <div class="files"></div>
+    </div>
+  </section>
+</template>
 
-    <!-- Commission form -->
-    <section id="commission" class="section commission-section">
-        <div class="container commission-container">
-            <div class="commission-intro">
-                <h2 class="section-title">Commission Your Instrument</h2>
-                <p>The journey begins here. Once built, your guitar receives a laser-engraved QR code, unlocking its lifetime Digital Passport in the Yarrow Android app.</p>
-            </div>
-            <div class="form-wrapper">
-                <div class="form-progress">
-                    <div class="progress-step active">1. Vision</div>
-                    <div class="progress-step">2. Woods</div>
-                    <div class="progress-step">3. Hardware</div>
-                    <div class="progress-step">4. Details</div>
-                </div>
-                <form id="commission-form" class="commission-form">
-                    <div class="form-step active" data-step="1">
-                        <h3>What is your vision?</h3>
-                        <label for="playing-style">Primary Playing Style</label>
-                        <select id="playing-style" name="playing-style">
-                            <option value="">Select a style...</option>
-                            <option value="djent">Modern/Djent</option>
-                            <option value="jazz">Jazz/Fusion</option>
-                            <option value="blues">Blues/Rock</option>
-                        </select>
-                        <button type="button" class="btn-next">Next: Select Woods</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
+<template id="tpl-item">
+  <a class="item"><i class="g"></i><span class="nm"></span><span class="note"></span></a>
+</template>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand"><h3>YARROW</h3><p>Handcrafted in Tatarstan, Russia.</p></div>
-            <div class="footer-links">
-                <a href="#">YouTube</a>
-                <a href="mailto:hello@yarrow-guitars.com">Contact</a>
-            </div>
-            <p class="copyright">&copy; 2026 Yarrow Guitars. All rights reserved.</p>
-        </div>
-    </footer>
+<script src="builds.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
