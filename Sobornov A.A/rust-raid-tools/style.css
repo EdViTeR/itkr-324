@@ -1,0 +1,345 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #171817;
+    color: #eee;
+    font: 16px system-ui, sans-serif
+}
+
+header {
+    border-bottom: 1px solid #393a35;
+    background: #20211e
+}
+
+nav,
+main,
+footer {
+    max-width: 1120px;
+    margin: auto;
+    padding: 24px
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+nav a.active,
+nav a:hover {
+    color: #ef7957
+}
+
+.brand {
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ed6945;
+    margin-right: auto
+}
+
+main {
+    min-height: 75vh
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.04;
+    margin: 16px 0
+}
+
+h2 {
+    font-size: 23px
+}
+
+p,
+small {
+    color: #aaa99f;
+    line-height: 1.6
+}
+
+.eyebrow {
+    color: #e97550;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold
+}
+
+.hero {
+    padding: 48px 28px;
+    background: linear-gradient(110deg, #35241e, #20231f);
+    border: 1px solid #504033;
+    border-radius: 12px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 24px 0
+}
+
+.panel,
+.tile {
+    background: #242521;
+    border: 1px solid #3b3c35;
+    border-radius: 10px;
+    padding: 20px
+}
+
+.tile:hover {
+    border-color: #e97550
+}
+
+.tile strong {
+    font-size: 22px;
+    display: block
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #3a3b34
+}
+
+.line:last-child {
+    border: 0
+}
+
+input,
+select,
+button {
+    font: inherit;
+    border: 1px solid #55564b;
+    border-radius: 6px;
+    padding: 10px;
+    background: #171817;
+    color: #eee
+}
+
+input {
+    width: 95px;
+    text-align: right
+}
+
+button,
+.btn {
+    background: #bc482d;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 18px;
+    cursor: pointer;
+    display: inline-block
+}
+
+button:hover,
+.btn:hover {
+    background: #db5939
+}
+
+.muted {
+    background: #393a34
+}
+
+.big {
+    font-size: 36px;
+    font-weight: 800;
+    color: #e8c85b
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap
+}
+
+td,
+th {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #42433a
+}
+
+th {
+    color: #e97550
+}
+
+.scroll {
+    overflow: auto
+}
+
+footer {
+    border-top: 1px solid #383933;
+    font-size: 13px;
+    color: #aaa
+}
+
+.tag {
+    font-size: 12px;
+    color: #e97550
+}
+
+@media(max-width:700px) {
+    .layout {
+        grid-template-columns: 1fr
+    }
+
+    nav {
+        gap: 12px
+    }
+
+    nav a {
+        font-size: 13px
+    }
+
+    .brand {
+        width: 100%
+    }
+
+    main {
+        padding: 16px
+    }
+}
+
+.craft-heading {
+    margin: 24px 0 6px;
+    color: #ef7957;
+    font-size: 18px
+}
+
+/* Главная страница: полноширинный баннер с изображением Rust. */
+.home-main {
+    max-width: none;
+    padding: 0;
+    min-height: 75vh
+}
+
+.home-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 550px;
+    padding: 64px 24px;
+    border: 0;
+    border-radius: 0;
+    background-image: linear-gradient(to top, #171817 0%, rgba(23, 24, 23, 0) 27%), linear-gradient(90deg, rgba(17, 19, 21, .93) 0%, rgba(17, 19, 21, .80) 27%, rgba(17, 19, 21, .35) 52%, rgba(17, 19, 21, .04) 76%), url('images/rust-winter.webp');
+    background-size: cover;
+    background-position: center, center, center 56%;
+    background-repeat: no-repeat
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1072px;
+    margin: 0 auto
+}
+
+.home-hero h1 {
+    max-width: 650px;
+    font-size: clamp(36px, 5.2vw, 72px);
+    letter-spacing: -.035em;
+    color: #fff;
+    text-shadow: 0 2px 18px #13151555
+}
+
+.home-hero p {
+    max-width: 460px;
+    color: #deded8;
+    font-size: 18px;
+    margin: 20px 0 28px
+}
+
+.home-hero .eyebrow {
+    color: #ff9979;
+    letter-spacing: 2px
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center
+}
+
+.hero-actions .btn {
+    font-weight: 650;
+    padding: 14px 20px
+}
+
+.hero-actions .btn-outline {
+    background: #17181777;
+    border: 1px solid #d5d5ca77;
+    padding: 13px 19px
+}
+
+.hero-actions .btn-outline:hover {
+    background: #ffffff20;
+    border-color: #ef7957
+}
+
+.home-grid {
+    max-width: 1120px;
+    padding: 0 24px;
+    margin: 0 auto 32px
+}
+
+@media(max-width:700px) {
+    .home-main {
+        padding: 0
+    }
+
+    .home-hero {
+        min-height: 580px;
+        padding: 210px 20px 40px;
+        align-items: flex-end;
+        background-image: linear-gradient(to top, #171817 0%, rgba(23, 24, 23, .94) 20%, rgba(23, 24, 23, .56) 52%, rgba(23, 24, 23, .04) 86%), linear-gradient(90deg, rgba(17, 19, 21, .28), transparent), url('images/rust-winter.webp');
+        background-position: center, center, 76% top
+    }
+
+    .home-hero h1 {
+        font-size: clamp(34px, 8vw, 48px)
+    }
+
+    .home-hero p {
+        font-size: 16px;
+        margin: 16px 0 22px
+    }
+
+    .home-hero .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px
+    }
+
+    .hero-actions .btn {
+        font-size: 14px;
+        padding: 12px 14px
+    }
+
+    .hero-actions .btn-outline {
+        padding: 11px 13px
+    }
+
+    .home-grid {
+        padding: 0 16px;
+        margin-bottom: 24px
+    }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Рейд — Rust Raid Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav><a class="brand" href="index.html">▥ RUST RAID TOOLS</a><a class="" href="index.html">Главная</a><a
+                class="active" href="raid.html">Рейд</a><a class="" href="craft.html">Крафт</a><a class=""
+                href="sulfur.html">Сера</a><a class="" href="chart.html">Таблица</a></nav>
+    </header>
+    <main>
+        <div class="eyebrow">01 / RAID</div>
+        <h1>Калькулятор рейда</h1>
+        <p>Укажи количество игровых построек. Сравни четыре отдельных способа рейда.</p>
+        <div class="layout">
+            <section class="panel">
+                <h2>Постройки</h2>
+                <div id="raid"></div><button data-reset class="muted">Сбросить</button>
+            </section>
+            <section>
+                <div class="panel">
+                    <h2>Сравнение способов</h2>
+                    <div id="compare"></div>
+                </div>
+                <div class="panel">
+                    <h2>Ресурсы для крафта</h2><label>Способ <select id="method"></select></label>
+                    <div id="result"></div>
+                </div>
+            </section>
+        </div>
+        <p>Полное здоровье построек, внешняя сторона; без учёта попадания по нескольким объектам и смешанных методов.
+        </p>
+    </main>
+</body>
+
+</html>

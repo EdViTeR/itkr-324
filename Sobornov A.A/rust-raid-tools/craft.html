@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Крафт — Rust Raid Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav><a class="brand" href="index.html">▥ RUST RAID TOOLS</a><a class="" href="index.html">Главная</a><a
+                class="" href="raid.html">Рейд</a><a class="active" href="craft.html">Крафт</a><a class=""
+                href="sulfur.html">Сера</a><a class="" href="chart.html">Таблица</a></nav>
+    </header>
+    <main>
+        <div class="eyebrow">02 / CRAFT</div>
+        <h1>Калькулятор крафта</h1>
+        <p>Введи нужное количество игровых предметов. Расчёт обновляется сразу.</p>
+        <div class="layout">
+            <section class="panel">
+                <h2>Предметы</h2>
+                <div id="craft"></div><button class="muted" data-reset>Сбросить</button>
+            </section>
+            <section class="panel">
+                <h2>Необходимые ресурсы</h2>
+                <div id="result"></div>
+            </section>
+        </div>
+        <p>Ресурсы для изготовления пороха и взрывчатого вещества уже включены в общий расчёт. Патроны округляются до
+            полной партии. Трубы и топливо считаются готовыми компонентами.</p>
+    </main>
+</body>
+
+</html>
