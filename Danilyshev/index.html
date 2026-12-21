@@ -1,36 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Russo+One&display=swap" rel="stylesheet">
-    <title>Adaptive trying</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <title>Сырная мастерская</title>
 </head>
 <body>
-    <div class="header">
-        <div class="first russo-one-regular">GENz</div>
-        <div class="last">
-            <button class = "footer-button"><img src="down-arrow.png" alt="Вниз"></button>
+    <header class="header">
+        <a class="logo" href="#">Сырная мастерская</a>
+        <nav class="menu">
+            <a href="#about">О курсах</a>
+            <a href="#courses">Программа</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <a class="header-button" href="#contact">Записаться</a>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <div class="hero-text">
+                <p class="label">Курс для начинающих</p>
+                <h1>Научитесь готовить настоящий сыр своими руками</h1>
+                <p class="description">Практический курс сыровара: от выбора молока до первой сырной тарелки.</p>
+                <a class="main-button" href="#contact">Записаться на курс</a>
+            </div>
+            <div class="hero-image" aria-hidden="true">
+                <img src="images/cheese.png" alt="">
+            </div>
+        </section>
+
+        <section class="for-who" id="program">
+            <p class="label">Кому подойдет курс</p>
+            <h2>Начните свой путь в сыроварении</h2>
+            <div class="audience-list">
+                <div class="audience-card">
+                    <img src="images/novice.png" alt="Новичкам в кулинарии">
+                    <h3>Любителям</h3>
+                    <p>Освоите основы сыроварения с нуля на понятных практических занятиях.</p>
+                </div>
+                <div class="audience-card">
+                    <img src="images/household.png" alt="Владельцам домашних хозяйств">
+                    <h3>Фермерам</h3>
+                    <p>Научитесь использовать домашнее молоко и создавать натуральные продукты.</p>
+                </div>
+                <div class="audience-card">
+                    <img src="images/chef.png" alt="Поварам">
+                    <h3>Поварам</h3>
+                    <p>Добавите авторские сыры в меню и расширите свои профессиональные навыки.</p>
+                </div>
+                <div class="audience-card">
+                    <img src="images/confectioner.png" alt="Кондитерам">
+                    <h3>Кондитерам</h3>
+                    <p>Познакомитесь с сырами, которые помогут создавать новые десерты и сочетания.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses" id="courses">
+            <p class="label">Программы обучения</p>
+            <h2>Выбирайте свой уровень</h2>
+
+            <div class="courses-carousel">
+                <input type="radio" name="course-slide" id="course-1" checked>
+                <input type="radio" name="course-slide" id="course-2">
+                <input type="radio" name="course-slide" id="course-3">
+
+                <div class="carousel-tabs" role="tablist" aria-label="Уровни программ">
+                    <label class="carousel-tab" for="course-1">Начинающий</label>
+                    <label class="carousel-tab" for="course-2">Любитель</label>
+                    <label class="carousel-tab" for="course-3">Эксперт</label>
+                </div>
+
+                <div class="carousel-viewport">
+                    <div class="carousel-track">
+                        <article class="course-card">
+                            <img src="images/fast_cheese.png" alt="Свежие сыры для начинающих">
+                            <div class="course-card-content">
+                                <p class="course-level-tag">Уровень 1 · Для начинающих</p>
+                                <h3>Быстрые сыры</h3>
+                                <p>Эта категория идеально подходит для новичков: сыры не требуют долгого вызревания и сложного оборудования, а результат виден сразу.</p>
+                                <h4>Примеры сыров</h4>
+                                <p>Рикотта, Моцарелла, Буррата, Халуми, Адыгейский, Брынза.</p>
+                                <h4>Особенности уровня</h4>
+                                <p>Минимальный инвентарь: кастрюля, термометр и дуршлаг. Базовая пастеризация, работа с ферментом и обработка чеддеризованного сгустка для вытяжных сыров типа Моцареллы.</p>
+                            </div>
+                        </article>
+
+                        <article class="course-card">
+                            <img src="images/semi_solid_cheese.png" alt="Полутвердые сыры второго уровня">
+                            <div class="course-card-content">
+                                <p class="course-level-tag">Уровень 2 · Для продолжающих</p>
+                                <h3>Полутвердые сыры</h3>
+                                <p>Категория для тех, кто уже освоил азы и готов переходить к сырам, требующим прессования и непродолжительного созревания от нескольких недель до пары месяцев.</p>
+                                <h4>Примеры сыров</h4>
+                                <p>Гауда, Качотта, Российский, Тильзитер, Чеддер.</p>
+                                <h4>Особенности уровня</h4>
+                                <p>Прессование, формование, посолка в рассоле и создание базовых условий для вызревания с контролем температуры и влажности в холодильнике или сырном климатическом шкафу.</p>
+                            </div>
+                        </article>
+
+                        <article class="course-card">
+                            <img src="images/old_cheese.png" alt="Выдержанные и плесневые сыры третьего уровня">
+                            <div class="course-card-content">
+                                <p class="course-level-tag">Уровень 3 · Для опытных сыроделов</p>
+                                <h3>Выдержанные и плесневые сыры</h3>
+                                <p>Категория для опытных сыроделов. Работа с этими сырами требует ювелирной точности, стерильности и глубокого понимания микробиологии.</p>
+                                <h4>Примеры сыров</h4>
+                                <p>Пармезан, Грюйер, Камамбер, Бри, Рокфор, Горгонзола.</p>
+                                <h4>Особенности уровня</h4>
+                                <p>Управление культурами белой и голубой плесени, долгое созревание от 3–6 месяцев до нескольких лет, строгий микроклимат в сырной камере и аффинаж: уход за корочкой, обмывание и переворачивание.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="about-me" id="about-me">
+            <p class="label">О преподавателе</p>
+            <h2>Меня зовут Базилио Наварро, и я обучаю сыроварению</h2>
+            <div class="about-me-content">
+                <div class="about-me-text">
+                    <p>Я потомственный сыровар, проживший всю жизнь на фамильной ферме в Испании.</p>
+                    <p>Ещё мой прадед Наварро учил меня фамильному ремеслу, теперь, я передам его знание вам. На моих курсах вы получите не только теоретические знания, но и практические навыки, которые позволят вам создавать свои собственные сыры дома.</p>
+                </div>
+                    <img src="images/basilio.png" alt="Базилио Наварро - преподаватель курса">
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-intro">
+                <p class="label">Запись на курс</p>
+                <h2>Начните путь в сыроварении</h2>
+                <p>Оставьте контакты — мы свяжемся с вами, поможем выбрать уровень и расскажем о ближайшем наборе.</p>
+            </div>
+            <form class="contact-form">
+                <label>
+                    Ваше имя
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>
+                    Телефон
+                    <input type="tel" name="phone" autocomplete="tel" required>
+                </label>
+                <label>
+                    Электронная почта
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <button class="main-button" type="submit">Отправить заявку</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <a class="logo" href="#">Сырная мастерская</a>
+            <p>Практические курсы сыроварения для начинающих и продолжающих.</p>
         </div>
-        <div class="header-menu">menu</div>
-        
-    </div>
-    <div class="liquid-chrome">молодежный барбешоп</div>
-    <div class="wrapper">
-        <div class="element">1</div>
-        <div class="element">2</div>
-        <div class="element">3</div>
-        <div class="element">4</div>
-        <div class="element">5</div>
-        <div class="element">6</div>
-    </div>
-    
-
-
-
-    <script src = "script.js"></script>
+        <nav class="footer-nav">
+            <a href="#about">О курсах</a>
+            <a href="#courses">Программа</a>
+            <a href="#about-me">Преподаватель</a>
+            <a href="#contact">Запись</a>
+        </nav>
+        <div class="footer-contacts">
+            <a href="mailto:hello@cheese-workshop.ru">hello@cheese-workshop.ru</a>
+            <a href="tel:+79001234567">+7 (900) 123-45-67</a>
+        </div>
+        <p class="footer-copy">© 2026 Сырная мастерская</p>
+    </footer>
 </body>
 </html>

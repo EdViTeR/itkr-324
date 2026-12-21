@@ -2,150 +2,752 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    text-align: center;
-    font-size: 1.25rem;
-    padding: none;
-    margin: none;
-}
-body{
-    background-color: rgb(21, 19, 21);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
-.header{
-    margin: auto;   
-    background: rgb(20, 20, 20);
-    max-width: 1440px;
-    height: 60px;
+:root {
+    --wine: #773344;
+    --gold: #C2A878;
+    --charcoal: #191716;
+    --text: #f3eee5;
+    --text-muted: #cec2b1;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(194, 168, 120, 0.12), transparent 42%),
+        radial-gradient(ellipse at 85% 85%, rgba(119, 51, 68, 0.32), transparent 45%),
+        linear-gradient(135deg, var(--charcoal) 0%, #241c1e 52%, var(--charcoal) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+}
+
+img {
+    border: 0;
+    border-radius: 12px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    border: 1px solid rgba(194, 168, 120, 0.25);
+    border-bottom: 0;
+    background: rgba(25, 23, 22, 0.86);
+}
+
+.header {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(194, 168, 120, 0.25);
+    border-radius: 0;
+    background: rgba(25, 23, 22, 0.86);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+.hero,
+.for-who,
+.courses,
+.about-me,
+.contact,
+.footer {
+    position: relative;
+    z-index: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.header {
+    max-width: 1200px;
+    background: var(--charcoal);
     width: 100%;
+    height: 76px;
+    margin: auto;
+    padding: 0 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.logo {
+    color: var(--gold);
+    font-family: "Playfair Display", serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+.menu a{
+    color: var(--gold);
+}
+
+.header-button,
+.main-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: var(--wine);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.header-button:hover,
+a.main-button:hover,
+.contact-form .main-button:hover {
+    background: var(--gold);
+    color: var(--charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(194, 168, 120, 0.25);
+}
+
+.header-button:active,
+a.main-button:active,
+.contact-form .main-button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(119, 51, 68, 0.3);
+}
+
+.hero {
+    max-width: 1200px;
+    min-height: 570px;
+    margin: 20px auto;
+    padding: 60px 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 570px;
+}
+
+.label {
+    margin-bottom: 18px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    margin-bottom: 22px;
+    font-family: "Playfair Display", serif;
+    font-size: 3.4rem;
+    line-height: 1.1;
+}
+
+.description {
+    max-width: 450px;
+    margin-bottom: 32px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.hero-image {
+    display: flex;
+    flex: 0 0 360px;
+    align-items: center;
+    justify-content: center;
+    height: 360px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.for-who {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 60px 120px;
+    text-align: center;
+}
+
+.for-who h2 {
+    margin-bottom: 35px;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+}
+
+.audience-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.audience-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(194, 168, 120, 0.07);
+    border: 1px solid rgba(194, 168, 120, 0.2);
+    text-align: left;
+}
+
+.audience-card h3 {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+.audience-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.audience-card img {
+    width: 100%;
+    height: 220px;
+    margin-bottom: 18px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.courses {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 60px 120px;
+}
+
+.courses > .label,
+.courses > h2 {
+    text-align: center;
+}
+
+.courses h2 {
+    margin-bottom: 28px;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+}
+
+.courses-carousel {
+    position: relative;
+}
+
+.courses-carousel > input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carousel-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.carousel-tab {
+    padding: 10px 18px;
+    border: 1px solid rgba(194, 168, 120, 0.25);
+    border-radius: 8px;
+    background: rgba(194, 168, 120, 0.05);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.carousel-tab:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+#course-1:checked ~ .carousel-tabs label[for="course-1"],
+#course-2:checked ~ .carousel-tabs label[for="course-2"],
+#course-3:checked ~ .carousel-tabs label[for="course-3"] {
+    color: var(--charcoal);
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 8px 20px rgba(194, 168, 120, 0.2);
+}
+
+.carousel-viewport {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.carousel-track {
+    display: flex;
+    width: 300%;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#course-1:checked ~ .carousel-viewport .carousel-track {
+    transform: translateX(0);
+}
+
+#course-2:checked ~ .carousel-viewport .carousel-track {
+    transform: translateX(-33.3333%);
+}
+
+#course-3:checked ~ .carousel-viewport .carousel-track {
+    transform: translateX(-66.6666%);
+}
+
+.course-level-tag {
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: center;
+    flex: 0 0 33.3333%;
+    width: 33.3333%;
+    min-height: 340px;
+    padding: 22px;
+    border-radius: 12px;
+    background: rgba(194, 168, 120, 0.07);
+    border: 1px solid rgba(194, 168, 120, 0.2);
+}
+
+.course-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.course-card-content {
+    text-align: left;
+}
+
+.course-card-content .course-level-tag {
+    margin-bottom: 8px;
+}
+
+.course-card h3 {
+    margin-bottom: 14px;
+    font-family: "Playfair Display", serif;
+    font-size: 1.8rem;
+}
+
+.course-card h4 {
+    margin-top: 18px;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+.course-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.about-me {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 60px 120px;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.about-me > .label,
+.about-me > h2 {
+    text-align: center;
+}
+
+.about-me > h2 {
+    max-width: 760px;
+    margin: 0 auto;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.about-me-content {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 48px;
+    margin-top: 40px;
+    padding: 30px;
+    border: 1px solid rgba(194, 168, 120, 0.2);
+    border-radius: 20px;
+    background: rgba(25, 23, 22, 0.6);
+}
+
+.about-me-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.about-me-text p {
+    max-width: 540px;
+}
+
+.about-me-text p:first-child {
+    padding-left: 18px;
+    border-left: 2px solid var(--wine);
+    color: var(--gold);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+
+.about-me-content img {
+    max-width: 480px;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+.contact {
+    max-width: 1200px;
+    min-height: 520px;
+    margin: 20px auto;
+    padding: 60px 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.contact-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.contact h2 {
+    margin-bottom: 18px;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+}
+
+.contact-intro > p:last-child {
+    max-width: 460px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.contact-form {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    position: fixed;
-    top: 0;
-    z-index: 10;
+    align-content: center;
+    gap: 18px;
+    height: 100%;
 }
 
-.wrapper{
-    margin: auto;
-    max-width: 1440px;
-    width: 100%;
+.contact-form label {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-}
-
-.header-menu{
-    display: none;
-    flex-direction: column;
-    background: none;
-    border: none;
-    cursor: pointer;
-    margin-left: auto;
-    line-height: 60px;
-}
-
-
-.element{
-    height: 300px;
-    background-color: lightcoral;
-    border: none;
-    border-radius: 15px;
-}
-
-.first, .last{
-    height: 60px;
-    border: none;
-}
-.first{
-    color: rgb(255, 255, 255);
-    font-family: "Russo One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 2rem;
-    line-height: 60px;
-}
-
-.last{
-    display: flex;
-    width: 60px;
-    height: 60px;
-    position: absolute;
-    right: 0;
-    align-items: center;
-    justify-content: center;
-}
-
-.footer-button{
-    background-color: rgb(0, 0, 0);
-    width: 52px;
-    height: 52px;
-    border: none;
     gap: 8px;
-    cursor: pointer;
+    color: var(--text);
+    font-size: 0.9rem;
 }
 
-.f{
-    max-width: 1440px;
+.contact-form label:nth-child(3),
+.contact-form .main-button {
+    grid-column: 1 / -1;
+}
+
+.contact-form input {
     width: 100%;
-    height: 40px;
+    padding: 13px 14px;
+    border: 1px solid rgba(194, 168, 120, 0.25);
+    border-radius: 8px;
+    outline: none;
+    background: rgba(194, 168, 120, 0.07);
+    color: var(--text);
+    font: inherit;
+}
+
+.contact-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(194, 168, 120, 0.15);
+}
+
+.contact-form .main-button {
+    border: 0;
+    cursor: pointer;
+    justify-self: start;
+}
+
+.footer {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 40px 120px 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 28px 40px;
+    align-items: start;
+}
+
+.footer-brand p {
+    max-width: 320px;
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.footer-nav,
+.footer-contacts {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 60px 0 2em;
-    font-family: "JetBrains Mono", sans-serif;
-    font-size: 1.5rem;
-    color: rgb(230, 230, 230);
+    flex-direction: column;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
-.liquid-chrome {
-  background: linear-gradient(135deg, #f0f0f0, #7a7a7a, #fff, #111, #fff, #a1a1a1, #f0f0f0);
-  background-size: 400% 400%; /* Увеличиваем масштаб по обеим осям */
-  animation: wave-flow 6s ease infinite;
+.footer-nav a:hover,
+.footer-contacts a:hover {
+    color: var(--gold);
 }
 
-@keyframes wave-flow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 100%; } /* Сдвиг по диагонали вниз */
-  100% { background-position: 0% 50%; }
+.footer-copy {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid rgba(194, 168, 120, 0.2);
+    color: var(--text-muted);
+    font-size: 0.8rem;
 }
 
-
-/*@media (max-width: 1024px) {
-
-    .wrapper {
-        grid-template-columns: repeat(3, 1fr);
+@media (max-width: 1100px) {
+    .header,
+    .hero,
+    .for-who,
+    .courses,
+    .about-me,
+    .contact,
+    .footer {
+        padding-left: 60px;
+        padding-right: 60px;
     }
-    .f{
-        font-size: 1.5rem;
-    }
-    
-}
 
-/*@media (max-width: 768px) {
     .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        padding-top: 0;
+        padding-bottom: 0;
     }
 
-    .header-menu {
-        display: flex;
-        background-color: lightyellow;
+    .about-me-content {
+            grid-template-columns: 1fr 0.9fr;
     }
 
-    .second, .last {
+    .about-me-content img {
+        max-width: 340px;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        min-height: 0;
+    }
+
+    .footer {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header,
+    .hero,
+    .for-who,
+    .courses,
+    .about-me,
+    .contact,
+    .footer {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .header {
+        height: auto;
+        min-height: 76px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .menu {
         display: none;
     }
 
-    .wrapper {
-        grid-template-columns: repeat(2, 1fr);
+    .hero {
+        min-height: auto;
+        padding-top: 48px;
+        padding-bottom: 48px;
+        flex-direction: column;
+        align-items: flex-start;
     }
-    .first {
-    flex: 1;
+
+    h1 {
+        font-size: 2.5rem;
     }
-    .f{
-        font-size: 1.25rem;
+
+    .hero-image {
+        flex: 0 0 auto;
+        width: min(100%, 260px);
+        height: 220px;
+        margin: 8px auto 0;
     }
+
+    .for-who,
+    .courses,
+    .about-me,
+    .contact {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .about-me > h2 {
+        font-size: 2rem;
+    }
+
+    .about-me-content {
+        gap: 24px;
+        margin-top: 28px;
+        padding: 20px;
+        grid-template-columns: 1fr;
+    }
+
+    .about-me-content img {
+        justify-self: center;
+    }
+    .audience-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .audience-card {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 16px;
+        min-width: 0;
+        padding: 14px;
+    }
+
+    .audience-card img {
+        grid-row: 1 / 3;
+        width: 110px;
+        height: 150px;
+        margin-bottom: 0;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .carousel-tabs {
+        gap: 8px;
+    }
+
+    .carousel-tab {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+    }
+
+    .course-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        min-height: 0;
+    }
+
+    .course-card img {
+        height: 180px;
+    }
+
+    .contact {
+        min-height: 0;
+    }
+
+    .contact h2 {
+        font-size: 2rem;
+    }
+
+    .about-me-image {
+        height: 260px;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .contact-form label,
+    .contact-form label:nth-child(3),
+    .contact-form .main-button {
+        grid-column: auto;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+        padding-bottom: 28px;
+        gap: 24px;
+    }
+}
+
+/* Единый монолитный фон для всех секций */
+main {
+    background: rgba(25, 23, 22, 0.86);
+}
+
+.hero,
+.for-who,
+.courses,
+.about-me,
+.contact {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.footer {
+    margin-top: 20px;
+    border: 1px solid rgba(194, 168, 120, 0.25);
+    background: var(--charcoal);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
 }
