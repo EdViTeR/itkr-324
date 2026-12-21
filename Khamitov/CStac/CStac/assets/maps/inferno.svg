@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/></pattern><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#3b3028"/><stop offset="1" stop-color="#101715"/></linearGradient></defs>
+<rect width="420" height="350" fill="url(#fade)"/><rect width="420" height="350" fill="url(#g)"/>
+<path d="M 30 40 L 140 40 L 140 95 L 250 95 L 250 40 L 370 40 L 370 145 L 320 145 L 320 220 L 370 220 L 370 310 L 220 310 L 220 255 L 125 255 L 125 310 L 30 310 L 30 190 L 80 190 L 80 130 L 30 130 Z" fill="#a17b5c" fill-opacity=".22" stroke="#a17b5c" stroke-width="3"/>
+<path d="M70 175 L160 175 L210 125 L300 175 L350 260 M160 175 L130 260 M210 125 L210 65" fill="none" stroke="#ff6b35" stroke-width="3" stroke-dasharray="7 7" opacity=".8"/>
+<circle cx="70" cy="175" r="7" fill="#c8f169"/><circle cx="350" cy="260" r="7" fill="#ff6b35"/><circle cx="210" cy="125" r="6" fill="#ff6b35"/>
+<text x="18" y="28" fill="#ffffff" font-family="Arial" font-size="12" font-weight="bold" letter-spacing="3">INFERNO / TACTICAL PREVIEW</text>
+<text x="18" y="332" fill="#b5c1b9" font-family="Arial" font-size="9" letter-spacing="2">SCHEMATIC PLACEHOLDER · NOT AN OFFICIAL MAP</text></svg>
