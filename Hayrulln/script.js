@@ -1,4 +1,4 @@
-/* 1. ПЕРЕВОДЫ: все подписи интерфейса для RU / EN / CN */
+
 const i18n = {
   ru: {
     window_title: 'Kilo: портфолио',
@@ -56,7 +56,7 @@ const i18n = {
   }
 };
 
-/* 2. НАВЫКИ И РАБОТЫ: содержимое карточек Interests*/
+
 
 const skillData = {
   frontend: {
@@ -163,8 +163,7 @@ const skillData = {
   }
 };
 
-/* 3. БЛОГ И СТАТЬИ: добавляй новые публикации в blogData.
-   body - массив абзацев, image_jpg - путь к изображению (необязательно). */
+
 const blogData = {
   blog1: {
     date: '2026.10.15',
@@ -186,11 +185,11 @@ const blogData = {
         '要走路，你需要绷紧腿部肌肉并迈出一步。依次重复迈步动作，你就能走起来。'
       ]
     },
-    image_jpg: '' // Необязательная обложка статьи, например 'assets/article.jpg'.
+    image_jpg: '' 
   }
 };
 
-/* 4. ОБЩЕЕ СОСТОЯНИЕ И ЭЛЕМЕНТЫ МОДАЛЬНОГО ОКНА */
+
 let currentLang = 'ru';
 const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modal-title');
@@ -198,13 +197,13 @@ const modalDesc = document.getElementById('modal-desc');
 const modalPortfolio = document.getElementById('modal-portfolio');
 const modalMedia = document.getElementById('modal-media');
 
-/* Возвращает текст на выбранном языке с запасным вариантом RU. */
+
 function localized(value) {
   if (typeof value === 'string') return value;
   return value?.[currentLang] || value?.ru || '';
 }
 
-/* 5. ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА */
+
 function setLang(lang) {
   if (!i18n[lang]) return;
   currentLang = lang;
@@ -225,7 +224,7 @@ document.querySelectorAll('.lang-switcher-inline button').forEach(button => {
 });
 
 
-/* 6. МУЗЫКА: воспроизведение, перемотка и громкость */
+
 const profileAudio = document.getElementById('profile-audio');
 const audioToggle = document.getElementById('audio-toggle');
 const player = document.getElementById('music-player');
@@ -266,7 +265,6 @@ function updateAudioPlayer() {
 }
 
 if (profileAudio) {
-  // Устанавливаем начальную громкость из значения ползунка.
   if (playerVolume) {
     const updateVolume = () => {
       const level = Math.max(0, Math.min(1, Number(playerVolume.value)));
@@ -277,7 +275,6 @@ if (profileAudio) {
     playerVolume.addEventListener('input', updateVolume);
   }
 
-  // Перемотка доступна после загрузки длительности аудиофайла.
   if (playerSeek) {
     playerSeek.addEventListener('pointerdown', () => { isUserSeeking = true; });
     window.addEventListener('pointerup', () => {
@@ -327,7 +324,7 @@ if (profileAudio) {
   updateAudioPlayer();
 }
 
-/* 7. ВКЛАДКИ: переключение Profile / Interests / Notices / Contacts */
+
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(item => item.classList.remove('active'));
@@ -339,7 +336,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 
-/* 8. МОДАЛЬНЫЕ ОКНА: категории, проекты и просмотр материалов */
+
 function clearModalContent() {
   modalDesc.textContent = '';
   modalDesc.hidden = false;
@@ -354,7 +351,7 @@ function openModal() {
   document.body.classList.add('modal-open');
 }
 
-/* Открывает выбранную категорию Interests и список её работ. */
+
 function openSkill(key) {
   const data = skillData[key];
   if (!data) return;
@@ -377,7 +374,7 @@ function openSkill(key) {
   openModal();
 }
 
-/* Показывает изображения, видео и внешние ссылки конкретной работы. */
+
 function openWork(categoryKey, workIndex) {
   const work = skillData[categoryKey]?.portfolio?.[workIndex];
   if (!work) return;
@@ -444,7 +441,7 @@ function makeMediaNotice(message) {
   return notice;
 }
 
-/* 9. БЛОГ: формирование списка статей и счётчика записей */
+
 function formatPostsCount(count) {
   if (currentLang === 'en') return `${count} ${count === 1 ? 'post' : 'posts'}`;
   if (currentLang === 'cn') return `${count} 条记录`;
@@ -487,7 +484,7 @@ function renderBlogList() {
   });
 }
 
-/* Открывает выбранную статью в модальном окне. */
+
 function openBlogPost(key) {
   const post = blogData[key];
   if (!post) return;
@@ -518,12 +515,12 @@ function openBlogPost(key) {
   openModal();
 }
 
-/* Обработчики карточек навыков */
+
 document.querySelectorAll('.skill-card[data-key]').forEach(card => {
   card.addEventListener('click', () => openSkill(card.dataset.key));
 });
 
-/* Управление модальным окном: закрытие кнопкой, фоном или Escape */
+
 function closeModal() {
   modal.classList.remove('active');
   document.body.classList.remove('modal-open');
@@ -539,7 +536,7 @@ document.addEventListener('keydown', event => {
 
 renderBlogList();
 
-/* 10. БИБЛИОТЕКА THREE.JS: снег и мягкие фоновые частицы */
+
 const canvas = document.getElementById('webgl-canvas');
 const canAnimateSnow = window.THREE && canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (canAnimateSnow) {
@@ -692,13 +689,12 @@ if (canAnimateSnow) {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // Приостанавливаем анимацию в скрытой вкладке и запускаем её после возврата.
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) animate();
   });
 }
 
-/* 11. КАСТОМНЫЙ КУРСОР И ЭФФЕКТ НАВЕДЕНИЯ */
+
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorRing = document.querySelector('.cursor-ring');
 

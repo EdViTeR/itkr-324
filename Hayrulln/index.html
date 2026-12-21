@@ -9,16 +9,16 @@
   <meta property="og:description" content="Projects, interests, notes and little pieces of winter.">
   <meta property="og:type" content="website">
   <title>Kilo - portfolio</title>
-  <!-- Подключение стилей -->
+  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Курсор и фоновые эффекты -->
+  
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
   <canvas id="webgl-canvas"></canvas>
 
-  <!-- Декоративные снежинки -->
+  
   <div class="deco" style="top:10%; left:5%; animation-delay:0s;">❄</div>
   <div class="deco" style="top:20%; right:8%; animation-delay:2s; font-size:18px;">✦</div>
   <div class="deco" style="top:60%; left:3%; animation-delay:4s;">✿</div>
@@ -28,7 +28,7 @@
 
   <div class="app">
     <div class="window" role="region" aria-label="Kilo personal website">
-      <!-- Заголовок окна и декоративные кнопки -->
+      
       <div class="window-bar">
         <div class="window-app-icon" aria-hidden="true">❄</div>
         <div class="window-title" data-i18n="window_title">Kilo: портфолио</div>
@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <!-- Адресная строка и переключатель языка -->
+      
       <div class="address-bar">
         <div class="nav-arrows" aria-hidden="true"><span>◀</span><span>▶</span><span>↻</span></div>
         <div class="url" role="search" aria-label="Адрес сайта">
@@ -54,7 +54,7 @@
         </div>
       </div>
 
-      <!-- Профиль, счётчик записей и быстрые действия -->
+      
       <div class="header-info">
         <div class="username">
           <strong>@kilofsweet</strong> · <span data-i18n="posts_count">1 запись</span>
@@ -65,7 +65,7 @@
         </div>
       </div>
 
-      <!-- Основные вкладки сайта -->
+      
       <div class="tabs">
         <button type="button" class="tab active" data-tab="profile" aria-selected="true" data-i18n="tab_profile">profile</button>
         <button type="button" class="tab" data-tab="skills" aria-selected="false" data-i18n="tab_skills">interests</button>
@@ -74,7 +74,7 @@
       </div>
 
       <div class="content">
-        <!-- ОБО МНЕ: аватар, описание, интересы и музыка -->
+        
         <div class="tab-content active" id="tab-profile" role="tabpanel">
           <div class="profile-header">
             <div class="avatar">
@@ -107,7 +107,7 @@
             </div>
           </div>
 
-          <!-- Музыкальный плеер -->
+          
           <div class="now-playing" id="music-player">
             <div class="player-disc" aria-hidden="true"><span>♫</span></div>
             <div class="player-information">
@@ -129,7 +129,7 @@
             </audio>
           </div>
 
-          <!-- Социальные сети -->
+          
           <div class="socials">
             <a href="https://youtube.com/@kilofsweet" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube">▶</a>
             <a href="https://t.me/KilofSweet" target="_blank" rel="noopener noreferrer" class="social-icon" title="Telegram">✈</a>
@@ -139,7 +139,7 @@
           </div>
         </div>
 
-        <!-- НАВЫКИ / INTERESTS: карточки категорий -->
+        
         <div class="tab-content" id="tab-skills" role="tabpanel">
           <div class="skills-grid">
             <div class="skill-card" data-key="frontend">
@@ -165,12 +165,12 @@
           </div>
         </div>
 
-        <!-- БЛОГ / NOTICES: список статей -->
+        
         <div class="tab-content" id="tab-blog" role="tabpanel">
           <div class="blog-list" id="blog-list"></div>
         </div>
 
-        <!-- КОНТАКТЫ -->
+        
         <div class="tab-content" id="tab-contacts" role="tabpanel">
           <div class="contact-grid">
             <div class="contact-item">
@@ -192,7 +192,7 @@
           </div>
         </div>
       </div>
-      <!-- Нижняя строка состояния -->
+      
       <div class="window-statusbar" aria-label="Window status">
         <span class="status-main"><i></i> CONNECTED</span>
         <span>PROFILE SPACE</span>
@@ -203,7 +203,7 @@
     <div class="footer"><span>made by kilo</span><span>✦ stay warm out there</span></div>
   </div>
 
-  <!-- Модальное окно для работ и статей -->
+  
   <div class="modal-overlay" id="modal">
     <div class="modal">
       <div class="modal-header">
@@ -218,7 +218,7 @@
     </div>
   </div>
 
-  <!-- Библиотеки: Three.js отвечает за снег и фоновые частицы -->
+  
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="script.js"></script>
 </body>
