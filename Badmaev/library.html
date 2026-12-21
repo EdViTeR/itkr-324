@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Музыкальная библиотека SoundSpace.">
+  <title>SoundSpace — Библиотека</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/youtube.js" defer></script>
+</head>
+
+<body data-page="library">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">♫</span>
+        <span>Sound<span class="brand-accent">Space</span>
+        </span>
+      </a>
+      <p class="sidebar-label">МЕНЮ</p>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Главная</span>
+        </a>
+        <a class="nav-link active" href="library.html">
+          <span class="nav-icon">♫</span>
+          <span>Библиотека</span>
+        </a>
+        <a class="nav-link" href="collections.html">
+          <span class="nav-icon">▤</span>
+          <span>Плейлисты</span>
+        </a>
+        <a class="nav-link" href="diary.html">
+          <span class="nav-icon">✎</span>
+          <span>Дневник</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark">✦</span>
+          <p>Музыка помогает<br>сохранять моменты.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">S</div>
+          <div><strong>Мой профиль</strong>
+            <span>Слушатель музыки</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">ТВОЁ ПРОСТРАНСТВО <span>/</span> БИБЛИОТЕКА</div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="avatar avatar-small">S</div>
+        </div>
+      </header>
+      <section class="page-header">
+        <div>
+          <span class="eyebrow">ВСЁ, ЧТО ТЫ ЛЮБИШЬ</span>
+          <h1>Моя библиотека</h1>
+          <p>Треки, к которым хочется возвращаться.</p>
+        </div>
+        <button class="button button-primary" id="openTrackModal">
+          <span class="button-plus">＋</span> Добавить трек
+        </button>
+      </section>
+
+      <section class="youtube-search-section">
+        <div class="youtube-search-heading">
+          <span class="eyebrow">ОТКРОЙ НОВУЮ МУЗЫКУ</span>
+          <h2>Найди свою следующую любимую песню</h2>
+          <p>
+            Ищи композиции по названию или исполнителю
+            и добавляй их в свою коллекцию.
+          </p>
+        </div>
+        <form id="youtubeSearchForm" class="youtube-search-form">
+          <label class="search-box youtube-search-box">
+            <span>⌕</span>
+            <input type="search" id="youtubeQuery" placeholder="Например, After Dark — Mr.Kitty" maxlength="120"
+              required>
+          </label>
+          <button class="button button-primary" type="submit">
+            Найти музыку
+          </button>
+        </form>
+        <p id="youtubeSearchStatus" class="youtube-search-status" aria-live="polite"></p>
+        <div id="youtubeResults" class="youtube-results"></div>
+      </section>
+<section class="library-toolbar">
+        <label class="search-box"><span>⌕</span>
+          <input type="search" id="trackSearch" placeholder="Найти песню или исполнителя..." autocomplete="off">
+          <kbd>⌕</kbd>
+        </label>
+        <div class="toolbar-filters">
+          <label class="select-wrap">
+            <span class="sr-only">Жанр</span>
+            <select id="genreFilter">
+              <option value="all">Все жанры</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">Избранное</span>
+            <select id="favoriteFilter">
+              <option value="all">Все треки</option>
+              <option value="favorites">Только избранное</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">Сортировка</span>
+            <select id="sortTracks">
+              <option value="newest">Сначала новые</option>
+              <option value="oldest">Сначала старые</option>
+              <option value="rating">По рейтингу</option>
+              <option value="title">По названию</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <div class="results-line">
+        <span id="trackCountLabel">0 треков</span>
+        <span class="results-hint">
+          Твоя коллекция всегда под рукой
+        </span>
+      </div>
+      <section class="track-grid" id="libraryTracks"></section>
+      <div class="empty-state hidden" id="libraryEmpty">
+        <div class="empty-icon">♫</div>
+        <h3>Пока ничего не найдено</h3>
+        <p>
+          Попробуй изменить запрос или добавь новую композицию.
+        </p>
+        <button class="button button-secondary" id="emptyAddTrack">
+          Добавить первый трек
+        </button>
+      </div>
+      <footer class="site-footer">
+        <span>© 2026 SoundSpace</span>
+        <span>Твоя музыка. Твои эмоции.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="trackModal" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow" id="trackModalEyebrow">НОВАЯ КОМПОЗИЦИЯ</span>
+          <h2 id="trackModalTitle">Добавить трек</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <form id="trackForm" class="form-grid">
+        <input type="hidden" name="editingTrackId" value="">
+        <label class="field field-full">
+          <span>Название песни *</span>
+          <input name="title" type="text" placeholder="Например, After Dark" maxlength="60" required>
+        </label>
+        <label class="field field-full">
+          <span>Исполнитель *</span>
+          <input name="artist" type="text" placeholder="Имя исполнителя" maxlength="60" required>
+        </label>
+        <label class="field">
+          <span>Жанр</span>
+          <select name="genre">
+            <option>Indie</option>
+            <option>Hip-hop</option>
+            <option>Pop</option>
+            <option>Rock</option>
+            <option>Electronic</option>
+            <option>Alternative</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Твоя оценка</span>
+          <select name="rating">
+            <option value="0">Пока без оценки</option>
+            <option value="10">10 — шедевр</option>
+            <option value="9">9</option>
+            <option value="8">8</option>
+            <option value="7">7</option>
+            <option value="6">6</option>
+            <option value="5">5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </label>
+        <label class="field field-full">
+          <span>Настроение обложки</span>
+          <select name="cover">
+            <option value="violet">Фиолетовый космос</option>
+            <option value="blue">Синяя ночь</option>
+            <option value="rose">Розовый закат</option>
+            <option value="orange">Тёплый свет</option>
+            <option value="green">Зелёный импульс</option>
+            <option value="mono">Чёрно-белый</option>
+          </select>
+        </label>
+        <div class="form-actions field-full">
+          <button class="button button-secondary" type="button" data-close-modal>Отмена</button>
+          <button class="button button-primary" id="trackSubmitButton" type="submit">Сохранить трек</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

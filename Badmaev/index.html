@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="SoundSpace — твой личный музыкальный дневник.">
+  <title>
+    SoundSpace — Главная
+  </title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/youtube.js" defer></script>
+</head>
+
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="SoundSpace — главная">
+        <span class="brand-mark">♫
+        </span>
+        <span>
+          Sound<span class="brand-accent">Space</span>
+        </span>
+      </a>
+      <p class="sidebar-label">МЕНЮ
+      </p>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="index.html">
+          <span class="nav-icon">⌂
+          </span>
+          <span>Главная
+          </span>
+        </a>
+        <a class="nav-link" href="library.html">
+          <span class="nav-icon">♫
+          </span>
+          <span>Библиотека
+          </span>
+        </a>
+        <a class="nav-link" href="collections.html">
+          <span class="nav-icon">▤
+          </span>
+          <span>Плейлисты
+          </span>
+        </a>
+        <a class="nav-link" href="diary.html">
+          <span class="nav-icon">✎
+          </span>
+          <span>Дневник
+          </span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark">✦
+          </span>
+          <p>Музыка помогает
+            <br>сохранять моменты.
+          </p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">S</div>
+          <div><strong>Мой профиль
+            </strong>
+            <span>Слушатель музыки
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">ТВОЁ ПРОСТРАНСТВО
+          <span>/</span>
+          ГЛАВНАЯ
+        </div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="avatar avatar-small">S</div>
+        </div>
+      </header>
+
+      <section class="page-section welcome-section">
+        <div class="welcome-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot">
+            </span> ТВОЙ ЛИЧНЫЙ МУЗЫКАЛЬНЫЙ МИР</span>
+          <h1>Музыка, которая
+            <br><span>становится частью тебя.</span>
+          </h1>
+          <p>Собирай любимые треки, создавай подборки и записывай эмоции, которые остаются после прослушивания.</p>
+          <a class="button button-primary" href="library.html">
+            Открыть библиотеку
+            <span>↗</span>
+          </a>  
+
+          <p id="randomTrackResult" aria-live="polite"></p>
+        </div>
+        <div class="welcome-art" aria-label="Абстрактная музыкальная иллюстрация">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-disc">
+            <div class="disc-center">♫</div>
+          </div>
+          <div class="art-glow"></div>
+          <span class="art-caption">SOUND IS A MEMORY</span>
+          <span class="art-number">01 / 04</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Твоя статистика">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Треки в библиотеке</span>
+            <span class="stat-icon">♫</span>
+          </div>
+          <strong id="statTracks">0</strong>
+          <small>Твоя музыкальная коллекция</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Избранное</span>
+            <span class="stat-icon">♡</span>
+          </div>
+          <strong id="statFavorites">0</strong>
+          <small>Особенные композиции</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Плейлисты</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <strong id="statCollections">0</strong>
+          <small>Музыка под настроение</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Записи в дневнике</span>
+            <span class="stat-icon">✎</span>
+          </div>
+          <strong id="statEntries">0</strong>
+          <small>Сохранённые впечатления</small>
+        </article>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span>
+            <h2>Недавно добавленные</h2>
+          </div>
+          <a class="text-link" href="library.html">Вся библиотека
+            <span>→</span>
+          </a>
+        </div>
+        <div class="track-grid track-grid-home" id="recentTracks"></div>
+        <div class="empty-state hidden" id="homeEmpty">
+          <div class="empty-icon">♫</div>
+          <h3>Здесь скоро появится музыка</h3>
+          <p>Добавь первый трек в библиотеку, чтобы начать собирать свою коллекцию.</p>
+          <a class="button button-secondary" href="library.html">Добавить трек</a>
+        </div>
+      </section>
+
+      <section class="bottom-feature">
+        <div>
+          <span class="eyebrow">НЕ ТОЛЬКО СЛУШАТЬ</span>
+          <h2>Запоминай не только музыку,
+            <br>но и то, что ты чувствовал.
+          </h2>
+          <p>Оставляй заметки о песнях и возвращайся к своим музыкальным моментам.</p>
+          <a class="text-link" href="diary.html">Перейти в дневник
+            <span>→</span>
+          </a>
+        </div>
+        <div class="feature-symbol"><span>“</span>
+          <div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+      <footer class="site-footer"><span>© 2026 SoundSpace</span><span>Твоя музыка. Твои эмоции.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

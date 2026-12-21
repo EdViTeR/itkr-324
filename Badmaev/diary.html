@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Музыкальный дневник SoundSpace — сохраняй впечатления от музыки.">
+  <title>SoundSpace — Дневник</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/youtube.js" defer></script>
+</head>
+
+<body data-page="diary">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">♫</span>
+        <span>Sound<span class="brand-accent">Space</span>
+        </span>
+      </a>
+      <p class="sidebar-label">МЕНЮ</p>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Главная</span>
+        </a>
+        <a class="nav-link" href="library.html">
+          <span class="nav-icon">♫</span>
+          <span>Библиотека</span>
+        </a>
+        <a class="nav-link" href="collections.html">
+          <span class="nav-icon">▤</span>
+          <span>Плейлисты</span>
+        </a>
+        <a class="nav-link active" href="diary.html">
+          <span class="nav-icon">✎</span>
+          <span>Дневник</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark">✦</span>
+          <p>Музыка помогает<br>сохранять моменты.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">S</div>
+          <div><strong>Мой профиль</strong>
+            <span>Слушатель музыки</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">ТВОЁ ПРОСТРАНСТВО <span>/</span>
+          ДНЕВНИК</div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="avatar avatar-small">S</div>
+        </div>
+      </header>
+      <section class="page-header">
+        <div>
+          <span class="eyebrow">МУЗЫКА И ВОСПОМИНАНИЯ</span>
+          <h1>Музыкальный дневник</h1>
+          <p>Записывай мысли и чувства, которые вызывают любимые песни.</p>
+        </div>
+      </section>
+
+      <section class="diary-layout">
+        <div class="diary-form-card">
+          <div class="card-heading">
+            <div>
+              <span class="eyebrow">НОВАЯ ЗАПИСЬ</span>
+              <h2>Что ты почувствовал?</h2>
+            </div>
+            <span class="journal-icon">✎</span>
+          </div>
+          <form id="diaryForm" class="diary-form">
+            <label class="field">
+              <span>Выбери трек</span>
+              <select name="trackId" id="diaryTrackSelect">
+                <option value="">Без привязки к треку</option>
+              </select>
+            </label>
+            <fieldset class="mood-field">
+              <legend>Какое у тебя настроение?</legend>
+              <div class="mood-options">
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="Спокойствие" checked>
+                  <span>☁</span>
+                  <small>Спокойствие</small>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="Радость">
+                  <span>☀</span>
+                  <small>Радость</small>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="Ностальгия">
+                  <span>☾</span>
+                  <small>Ностальгия</small>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="Грусть">
+                  <span>♡</span>
+                  <small>Грусть</small>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="Энергия">
+                  <span>ϟ</span>
+                  <small>Энергия</small>
+                </label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Твои мысли</span>
+              <textarea name="note" rows="5"
+                placeholder="О чём ты подумал во время прослушивания? С чем ассоциируется эта песня?" maxlength="600"
+                required>
+              </textarea><small class="field-hint">До 600 символов</small>
+            </label>
+            <button class="button button-primary button-wide" type="submit">Сохранить запись
+              <span>↗</span>
+            </button>
+          </form>
+        </div>
+        <div class="diary-side-note">
+          <span class="eyebrow">МАЛЕНЬКОЕ НАПОМИНАНИЕ</span>
+          <div class="quote-mark">“</div>
+          <h3>Иногда одна песня может вернуть целый день.</h3>
+          <p>Сохраняй свои музыкальные воспоминания. Со временем они станут личной историей.</p>
+          <div class="quote-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section diary-entries-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ТВОИ ВПЕЧАТЛЕНИЯ</span>
+            <h2>Записи дневника</h2>
+          </div>
+          <span class="entry-count" id="entryCount">0 записей</span>
+        </div>
+        <div class="diary-entries" id="diaryEntries"></div>
+        <div class="empty-state hidden" id="diaryEmpty">
+          <div class="empty-icon">✎</div>
+          <h3>Твоя история начинается здесь</h3>
+          <p>Сохрани первое впечатление о песне — оно останется в дневнике.</p>
+        </div>
+      </section>
+      <footer class="site-footer">
+        <span>© 2026 SoundSpace</span>
+        <span>Твоя музыка. Твои эмоции.</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

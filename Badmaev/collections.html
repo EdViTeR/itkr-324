@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Персональные музыкальные подборки SoundSpace.">
+  <title>SoundSpace — Плейлисты</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/youtube.js" defer></script>
+</head>
+
+<body data-page="collections">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">♫</span>
+        <span>Sound<span class="brand-accent">Space</span>
+        </span>
+      </a>
+      <p class="sidebar-label">МЕНЮ</p>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="index.html">
+          <span class="nav-icon">⌂</span>
+          <span>Главная</span>
+        </a>
+        <a class="nav-link" href="library.html">
+          <span class="nav-icon">♫</span>
+          <span>Библиотека</span>
+        </a>
+        <a class="nav-link active" href="collections.html">
+          <span class="nav-icon">▤</span>
+          <span>Плейлисты</span>
+        </a>
+        <a class="nav-link" href="diary.html">
+          <span class="nav-icon">✎</span>
+          <span>Дневник</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark">✦</span>
+          <p>Музыка помогает<br>сохранять моменты.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">S</div>
+          <div><strong>Мой профиль</strong>
+            <span>Слушатель музыки</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">ТВОЁ ПРОСТРАНСТВО <span>/</span> ПЛЕЙЛИСТЫ
+        </div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="avatar avatar-small">S</div>
+        </div>
+      </header>
+      <section class="page-header">
+        <div><span class="eyebrow">МУЗЫКА ПОД ТВОЁ НАСТРОЕНИЕ</span>
+          <h1>Мои плейлисты</h1>
+          <p>Собирай треки в коллекции для разных моментов жизни.</p>
+        </div>
+        <button class="button button-primary" id="openCollectionModal">
+          <span class="button-plus">＋</span>Создать подборку
+        </button>
+      </section>
+      <section class="collection-intro">
+        <div class="collection-intro-icon">▤</div>
+        <div><strong>У каждой истории свой саундтрек.</strong>
+          <p>Создай подборку для дороги домой, спокойного вечера или нового вдохновения.</p>
+        </div>
+      </section>
+      <section class="collection-grid" id="collectionsGrid"></section>
+      <div class="empty-state hidden" id="collectionsEmpty">
+        <div class="empty-icon">▤</div>
+        <h3>Подборок пока нет</h3>
+        <p>Создай первую коллекцию и наполни её любимыми композициями.</p>
+        <button class="button button-secondary" id="emptyAddCollection">Создать подборку</button>
+      </div>
+      <footer class="site-footer">
+        <span>© 2026 SoundSpace</span>
+        <span>Твоя музыка. Твои эмоции.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="collectionModal" role="presentation">
+    <section class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ</span>
+          <h2 id="collectionModalTitle">Создать подборку</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <form id="collectionForm" class="form-grid">
+        <label class="field field-full">
+          <span>Название *</span>
+          <input name="name" type="text" placeholder="Например, Ночные поездки" maxlength="45" required>
+        </label>
+        <label class="field field-full">
+          <span>Описание</span>
+          <textarea name="description" rows="3" placeholder="Для какого настроения эта подборка?"
+            maxlength="140"></textarea>
+        </label>
+        <label class="field field-full">
+          <span>Цвет коллекции</span>
+          <select name="theme">
+            <option value="violet">Фиолетовый</option>
+            <option value="blue">Синий</option>
+            <option value="rose">Розовый</option>
+            <option value="orange">Оранжевый</option>
+            <option value="green">Зелёный</option>
+          </select>
+        </label>
+        <div class="form-actions field-full">
+          <button class="button button-secondary" type="button" data-close-modal>Отмена</button>
+          <button class="button button-primary" type="submit">Создать</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop hidden" id="addToCollectionModal" role="presentation">
+    <section class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="addToCollectionTitle">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">ПОПОЛНИТЬ КОЛЛЕКЦИЮ</span>
+          <h2 id="addToCollectionTitle">Добавить трек</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <form id="addToCollectionForm" class="form-grid">
+        <input type="hidden" name="collectionId">
+        <label class="field field-full">
+          <span>Выбери композицию</span>
+          <select name="trackId" id="collectionTrackSelect" required></select>
+        </label>
+        <div class="form-actions field-full">
+          <button class="button button-secondary" type="button" data-close-modal>Отмена</button>
+          <button class="button button-primary" type="submit">Добавить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
