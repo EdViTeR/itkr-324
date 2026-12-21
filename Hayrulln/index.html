@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#416b9d">
+  <meta name="description" content="Kilo - личное цифровое пространство, портфолио проектов, заметки и контакты.">
+  <meta property="og:title" content="Kilo - portfolio">
+  <meta property="og:description" content="Projects, interests, notes and little pieces of winter.">
+  <meta property="og:type" content="website">
+  <title>Kilo - portfolio</title>
+  <!-- Подключение стилей -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Курсор и фоновые эффекты -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Декоративные снежинки -->
+  <div class="deco" style="top:10%; left:5%; animation-delay:0s;">❄</div>
+  <div class="deco" style="top:20%; right:8%; animation-delay:2s; font-size:18px;">✦</div>
+  <div class="deco" style="top:60%; left:3%; animation-delay:4s;">✿</div>
+  <div class="deco" style="bottom:15%; right:5%; animation-delay:1s; font-size:20px;">❋</div>
+  <div class="deco" style="top:40%; right:3%; animation-delay:3s;">✧</div>
+  <div class="deco" style="bottom:30%; left:6%; animation-delay:5s; font-size:16px;">✶</div>
+
+  <div class="app">
+    <div class="window" role="region" aria-label="Kilo personal website">
+      <!-- Заголовок окна и декоративные кнопки -->
+      <div class="window-bar">
+        <div class="window-app-icon" aria-hidden="true">❄</div>
+        <div class="window-title" data-i18n="window_title">Kilo: портфолио</div>
+        <div class="window-controls" aria-hidden="true">
+          <span class="win-btn win-minimize">_</span>
+          <span class="win-btn win-maximize">□</span>
+          <span class="win-btn win-close">×</span>
+        </div>
+      </div>
+
+      <!-- Адресная строка и переключатель языка -->
+      <div class="address-bar">
+        <div class="nav-arrows" aria-hidden="true"><span>◀</span><span>▶</span><span>↻</span></div>
+        <div class="url" role="search" aria-label="Адрес сайта">
+          <span class="url-lock" aria-hidden="true">▣</span>
+          <span class="url-address">https://goodluckeveryone.com/</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <div class="lang-switcher-inline" role="group" aria-label="Выбор языка">
+          <button type="button" data-lang="ru" class="active" aria-pressed="true">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="cn" aria-pressed="false">中文</button>
+        </div>
+      </div>
+
+      <!-- Профиль, счётчик записей и быстрые действия -->
+      <div class="header-info">
+        <div class="username">
+          <strong>@kilofsweet</strong> · <span data-i18n="posts_count">1 запись</span>
+        </div>
+        <div class="header-actions">
+          <a href="mailto:mykilomail@gmail.com" class="btn-action" data-i18n="btn_message">✉ Написать</a>
+          <a class="btn-action primary" href="https://youtube.com/@kilofsweet" target="_blank" rel="noopener noreferrer" data-i18n="btn_follow">+ Подписаться</a>
+        </div>
+      </div>
+
+      <!-- Основные вкладки сайта -->
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="profile" aria-selected="true" data-i18n="tab_profile">profile</button>
+        <button type="button" class="tab" data-tab="skills" aria-selected="false" data-i18n="tab_skills">interests</button>
+        <button type="button" class="tab" data-tab="blog" aria-selected="false" data-i18n="tab_blog">notices</button>
+        <button type="button" class="tab" data-tab="contacts" aria-selected="false" data-i18n="tab_contacts">contacts</button>
+      </div>
+
+      <div class="content">
+        <!-- ОБО МНЕ: аватар, описание, интересы и музыка -->
+        <div class="tab-content active" id="tab-profile" role="tabpanel">
+          <div class="profile-header">
+            <div class="avatar">
+              <img src="ava.jpg" alt="Avatar">
+            </div>
+            <div class="profile-info">
+              <h1>Kilo</h1>
+              <div class="meta">
+                <span data-i18n="meta_pronouns">he/him</span>
+                <span>·</span>
+                <span data-i18n="meta_nationality">russian</span>
+                <span>·</span>
+                <span data-i18n="meta_role">student · developer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-desc" data-i18n="profile_desc">
+            Здравствуйте! Я Марат Хайруллин, также известен как Kilo или KilofSweet. Мне 19 лет и я увлекаюсь изучением всего, начиная 3D, заканчивая БД. Люблю монтировать и веду свой ютуб канал, буду рад если подпишитесь. А ещё шейдеры это круто, Vulkan и OpenGL &lt;3
+          </div>
+
+          <div class="likes-grid">
+            <div class="like-box">
+              <h3 data-i18n="likes_title">Likes</h3>
+              <p data-i18n="likes_list">мармелад, видеоигры, сериалы, музыка, зимняя эстетика</p>
+            </div>
+            <div class="like-box dislike">
+              <h3 data-i18n="dislikes_title">Dislikes</h3>
+              <p data-i18n="dislikes_list">стоять полчаса на остановке в мороз, просыпаться очень рано, испытывать тревогу</p>
+            </div>
+          </div>
+
+          <!-- Музыкальный плеер -->
+          <div class="now-playing" id="music-player">
+            <div class="player-disc" aria-hidden="true"><span>♫</span></div>
+            <div class="player-information">
+              <div class="player-track" data-i18n="now_playing">WR3CK3D - Белая звезда</div>
+              <input class="player-progress" id="player-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка композиции">
+              <div class="player-time"><span id="player-current-time">00:00</span><span id="player-duration">--:--</span></div>
+            </div>
+            <div class="player-controls">
+              <button class="player-toggle" id="audio-toggle" type="button" aria-label="Воспроизвести" aria-pressed="false">
+                <span class="player-play-icon" aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <label class="volume-control" title="Громкость">
+              <span aria-hidden="true">♫</span>
+              <input id="player-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Громкость">
+            </label>
+            <audio id="profile-audio" preload="metadata">
+              <source src="assets/Белая звезда.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+
+          <!-- Социальные сети -->
+          <div class="socials">
+            <a href="https://youtube.com/@kilofsweet" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube">▶</a>
+            <a href="https://t.me/KilofSweet" target="_blank" rel="noopener noreferrer" class="social-icon" title="Telegram">✈</a>
+            <a href="https://github.com/KilofSweet" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub">⌘</a>
+            <a href="mailto:mykilomail@gmail.com" class="social-icon" title="Email">✉</a>
+            <a href="https://ru.pinterest.com/KilofSweet/" target="_blank" rel="noopener noreferrer" class="social-icon" title="Pinterest">✦</a>
+          </div>
+        </div>
+
+        <!-- НАВЫКИ / INTERESTS: карточки категорий -->
+        <div class="tab-content" id="tab-skills" role="tabpanel">
+          <div class="skills-grid">
+            <div class="skill-card" data-key="frontend">
+              <div class="emoji">※</div>
+              <h3 data-i18n="skill_1_title">Frontend</h3>
+              <p data-i18n="skill_1_desc">UI/UX дизайн, Figma, Photoshop</p>
+            </div>
+            <div class="skill-card" data-key="backend">
+              <div class="emoji">⁜</div>
+              <h3 data-i18n="skill_2_title">Backend</h3>
+              <p data-i18n="skill_2_desc">Python, Java, C, Vulkan, OpenGL, БД (SQL Power Architect, pgAdmin)</p>
+            </div>
+            <div class="skill-card" data-key="design">
+              <div class="emoji">✻</div>
+              <h3 data-i18n="skill_3_title">Design</h3>
+              <p data-i18n="skill_3_desc">Визуальная композиция, UI/UX концепции, работа с графикой</p>
+            </div>
+            <div class="skill-card" data-key="motion">
+              <div class="emoji">✣</div>
+              <h3 data-i18n="skill_4_title">Motion</h3>
+              <p data-i18n="skill_4_desc">After Effects, Premiere Pro, DaVinci Resolve, Blender</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- БЛОГ / NOTICES: список статей -->
+        <div class="tab-content" id="tab-blog" role="tabpanel">
+          <div class="blog-list" id="blog-list"></div>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="tab-content" id="tab-contacts" role="tabpanel">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <div class="lbl" data-i18n="contact_email">Email</div>
+              <a href="mailto:mykilomail@gmail.com">mykilomail@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">Telegram</div>
+              <a href="https://t.me/KilofSweet" target="_blank" rel="noopener noreferrer">@KilofSweet</a>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">YouTube</div>
+              <a href="https://youtube.com/@kilofsweet" target="_blank" rel="noopener noreferrer">@kilofsweet</a>
+            </div>
+            <div class="contact-item">
+              <div class="lbl">GitHub</div>
+              <a href="https://github.com/KilofSweet" target="_blank" rel="noopener noreferrer">KilofSweet</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Нижняя строка состояния -->
+      <div class="window-statusbar" aria-label="Window status">
+        <span class="status-main"><i></i> CONNECTED</span>
+        <span>PROFILE SPACE</span>
+        <span class="status-right">SNOW MODE <b>ON</b></span>
+      </div>
+    </div>
+
+    <div class="footer"><span>made by kilo</span><span>✦ stay warm out there</span></div>
+  </div>
+
+  <!-- Модальное окно для работ и статей -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button type="button" class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-desc"></p>
+        <div class="portfolio-list" id="modal-portfolio"></div>
+        <div class="modal-media" id="modal-media"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Библиотеки: Three.js отвечает за снег и фоновые частицы -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

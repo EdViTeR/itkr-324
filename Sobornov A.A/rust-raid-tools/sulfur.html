@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Сера — Rust Raid Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav><a class="brand" href="index.html">▥ RUST RAID TOOLS</a><a class="" href="index.html">Главная</a><a
+                class="" href="raid.html">Рейд</a><a class="" href="craft.html">Крафт</a><a class="active"
+                href="sulfur.html">Сера</a><a class="" href="chart.html">Таблица</a></nav>
+    </header>
+    <main>
+        <div class="eyebrow">03 / FARM</div>
+        <h1>Калькулятор серы</h1>
+        <p>Узнай, сколько каждого игрового предмета можно изготовить отдельно.</p>
+        <div class="layout">
+            <section class="panel" id="sulfur">
+                <h2>Запас серы</h2><label class="line">Сера <input id="budget" type="number" min="0" max="1000000"
+                        value="10000"></label>
+                <p>Остальные компоненты считаются доступными.</p>
+            </section>
+            <section class="panel">
+                <h2>Результат</h2>
+                <div id="result"></div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

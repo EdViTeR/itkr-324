@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yarrow Designs</title>
+<meta name="description" content="Guitars and keyboards. Build log by Yarrow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <span class="mark"></span>
+    <a class="brand" href="#"><i></i>Yarrow Designs</a>
+    <nav class="tabs" id="tabs" aria-label="filter builds"></nav>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<!-- All page markup lives here as real HTML; app.js only clones, fills and wires it. -->
+<template id="tpl-tab">
+  <a class="tab" href="#"><i></i><span></span></a>
+</template>
+
+<template id="tpl-home">
+  <h1 class="page"></h1>
+  <p class="lede">Tinkered designs.</p>
+  <div class="home">
+    <div class="list"></div>
+    <aside class="pv panel">
+      <div class="phead"><span class="pn"></span><span class="pk"></span></div>
+      <div class="pbody">
+        <div class="fig"><img alt="" decoding="async"><div class="ph"></div><i class="ld" aria-hidden="true"><b></b><b></b><b></b></i></div>
+        <div class="kv"><span>type</span><span class="vt"></span></div>
+        <div class="kv"><span>date</span><span class="vd"></span></div>
+      </div>
+    </aside>
+  </div>
+</template>
+
+<template id="tpl-row">
+  <a class="row">
+    <span class="th"><img alt="" loading="lazy" decoding="async"><i class="ld" aria-hidden="true"><b></b><b></b><b></b></i></span>
+    <span class="k"></span>
+    <span class="n"></span>
+    <span class="t"></span>
+    <span class="d"></span>
+    <span class="b"></span>
+  </a>
+</template>
+
+<template id="tpl-dir">
+  <h1 class="page"></h1>
+  <section class="spec">
+    <div>
+      <div class="fig" tabindex="0">
+        <img alt="" decoding="async">
+        <div class="ph"></div>
+        <i class="ld" aria-hidden="true"><b></b><b></b><b></b></i>
+      </div>
+      <div class="cap"><span>wire</span><span>solid</span></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="phead"><span class="pt"></span><span class="pd"></span></div>
+        <div class="pbody">
+          <p class="blurb"></p>
+          <p class="description"></p>
+          <div class="kvs"></div>
+          <div class="pips" role="img"></div>
+        </div>
+      </div>
+      <h2 class="head">Sources</h2>
+      <div class="files"></div>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-item">
+  <a class="item"><i class="g"></i><span class="nm"></span><span class="note"></span></a>
+</template>
+
+<script src="builds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

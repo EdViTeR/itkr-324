@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2a0c11">
+  <title>Управление каталогом — NOËL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Ruslan+Display&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header class="site-header on-dark">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="NOËL — на сайт">NOËL</a>
+      <div class="admin-nav">
+        <a class="footer-link" href="index.html">На сайт</a>
+        <button class="button small" type="button" id="createButton">Создать карточку</button>
+      </div>
+    </div>
+  </header>
+  <div class="rushnik" aria-hidden="true"></div>
+
+  <main class="wrap admin-main">
+    <div class="admin-head">
+      <div>
+        <h1>Карточки изделий</h1>
+        <p id="countInfo" role="status"></p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th scope="col">Фото</th><th scope="col">Артикул</th><th scope="col">Название</th><th scope="col">Категория</th><th scope="col">Коллекция</th><th scope="col"><span class="sr-only">Действия</span></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>Карточек пока нет</h3>
+        <p>Нажмите «Создать карточку», чтобы добавить первое изделие.</p>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="form-dialog" id="formDialog" aria-labelledby="formTitle">
+    <form id="productForm" novalidate>
+      <div class="form-head">
+        <h2 id="formTitle">Новая карточка</h2>
+        <button class="modal-close" type="button" id="closeForm" aria-label="Закрыть форму">×</button>
+      </div>
+
+      <div class="form-body">
+        <div class="form-grid">
+          <div class="field wide"><label for="fName">Название *</label><input id="fName" name="name" required maxlength="160" autocomplete="off"></div>
+          <div class="field"><label for="fCode">Артикул</label><input id="fCode" name="code" maxlength="40" placeholder="Появится автоматически" autocomplete="off"></div>
+          <div class="field"><label for="fCategory">Категория</label><input id="fCategory" name="category" list="dl-category" maxlength="80" autocomplete="off"></div>
+          <div class="field"><label for="fCollection">Коллекция</label><input id="fCollection" name="collection" list="dl-collection" maxlength="80" autocomplete="off"></div>
+          <div class="field"><label for="fMaterial">Материал</label><input id="fMaterial" name="material" list="dl-material" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="fColor">Цвет</label><input id="fColor" name="color" list="dl-color" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="fSeason">Сезон</label><input id="fSeason" name="season" list="dl-season" maxlength="40" autocomplete="off"></div>
+          <div class="field"><label for="fYear">Год</label><input id="fYear" name="year" type="number" min="1000" max="2200" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="fDesigner">Дизайнер</label><input id="fDesigner" name="designer" list="dl-designer" maxlength="120" autocomplete="off"></div>
+          <div class="field wide"><label for="fComposition">Состав</label><input id="fComposition" name="composition" maxlength="200" placeholder="Например: шерсть 80%, шёлк 20%" autocomplete="off"></div>
+          <div class="field wide"><label for="fDescription">Описание</label><textarea id="fDescription" name="description" rows="4" maxlength="2000"></textarea></div>
+        </div>
+
+        <datalist id="dl-category"></datalist>
+        <datalist id="dl-collection"></datalist>
+        <datalist id="dl-material"></datalist>
+        <datalist id="dl-color"></datalist>
+        <datalist id="dl-season"></datalist>
+        <datalist id="dl-designer"></datalist>
+
+        <fieldset class="photos-block">
+          <legend>Фотографии</legend>
+          <p class="hint">Первое фото показывается в каталоге, все вместе — в карусели карточки. Форматы JPG, PNG, WEBP.</p>
+          <ul class="photo-list" id="photoList"></ul>
+          <label class="button small outline" for="photoInput" id="photoLabel" tabindex="0">Добавить фото</label>
+          <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+        </fieldset>
+
+        <fieldset class="photos-block">
+          <legend>3D-модель</legend>
+          <p class="hint">Необязательно. Файл в формате GLB.</p>
+          <div class="model-row">
+            <span id="modelName">Модель не добавлена</span>
+            <button class="link-button" type="button" id="modelRemove" hidden>Убрать модель</button>
+          </div>
+          <label class="button small outline" for="modelInput" id="modelLabel" tabindex="0">Выбрать GLB-файл</label>
+          <input id="modelInput" type="file" accept=".glb,model/gltf-binary" hidden>
+        </fieldset>
+      </div>
+
+      <div class="form-foot">
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button outline" type="button" id="cancelForm">Отмена</button>
+          <button class="button" type="submit" id="saveButton">Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Удалить карточку?</h2>
+    <p id="confirmText"></p>
+    <div class="form-actions">
+      <button class="button outline" type="button" id="confirmCancel">Отмена</button>
+      <button class="button danger" type="button" id="confirmOk">Удалить</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="admin.js" defer></script>
+</body>
+</html>

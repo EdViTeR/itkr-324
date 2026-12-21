@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NOËL — новогодняя коллекция одежды в русском стиле: каталог изделий, фотографии, состав и 3D-модели.">
+  <meta name="theme-color" content="#2a0c11">
+  <title>NOËL — новогодняя коллекция</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Ruslan+Display&display=swap">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
+  <header class="site-header on-dark">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="NOËL — на главную">NOËL</a>
+      <button class="menu-toggle" id="menuButton" type="button" aria-controls="navLinks" aria-expanded="false">Меню</button>
+      <nav class="nav-links" id="navLinks" aria-label="Главная навигация">
+        <a href="#collections" data-nav="collections">Коллекции</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#viewer" data-nav="viewer">3D-модели</a>
+        <a href="#about">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero on-dark" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="heroTitle">Новогодняя<br>коллекция</h1>
+          <p>Бархат, парча, мех и вышивка. Наряды для зимних праздников в русском стиле.</p>
+          <a class="button" href="#catalog">Смотреть каталог</a>
+        </div>
+        <figure class="hero-arch-wrap" id="heroFeature" hidden>
+          <div class="arch">
+            <img id="heroPhoto" alt="" width="720" height="900">
+          </div>
+          <figcaption>
+            <strong id="heroName"></strong>
+            <button class="link-button" type="button" id="heroOpen">Открыть карточку</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="rushnik" aria-hidden="true"></div>
+
+    <section class="section" id="collections" aria-labelledby="collectionsTitle" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="collectionsTitle">Коллекции</h2>
+          <p>Выберите коллекцию — каталог покажет только её изделия.</p>
+        </div>
+        <div class="collection-strip" id="collectionStrip"></div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog" aria-labelledby="catalogTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="catalogTitle">Каталог</h2>
+          <p>Ищите по названию и артикулу, фильтруйте по параметрам изделия.</p>
+        </div>
+
+        <div class="catalog-tools">
+          <div class="search-row">
+            <div class="field search-field">
+              <label for="searchInput">Поиск</label>
+              <input type="search" id="searchInput" placeholder="Название, описание или артикул" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="categoryFilter">Категория</label>
+              <select id="categoryFilter"><option value="">Все категории</option></select>
+            </div>
+            <div class="field">
+              <label for="sortSelect">Порядок</label>
+              <select id="sortSelect">
+                <option value="default">По добавлению</option>
+                <option value="name">По названию: А–Я</option>
+                <option value="year">По году: новые сначала</option>
+              </select>
+            </div>
+          </div>
+          <details class="advanced">
+            <summary>Все фильтры</summary>
+            <div class="filter-grid">
+              <div class="field"><label for="collectionFilter">Коллекция</label><select id="collectionFilter"><option value="">Все коллекции</option></select></div>
+              <div class="field"><label for="materialFilter">Материал</label><select id="materialFilter"><option value="">Все материалы</option></select></div>
+              <div class="field"><label for="colorFilter">Цвет</label><select id="colorFilter"><option value="">Все цвета</option></select></div>
+              <div class="field"><label for="seasonFilter">Сезон</label><select id="seasonFilter"><option value="">Все сезоны</option></select></div>
+              <div class="field"><label for="yearFilter">Год</label><select id="yearFilter"><option value="">Все годы</option></select></div>
+              <div class="field"><label for="designerFilter">Дизайнер</label><select id="designerFilter"><option value="">Все дизайнеры</option></select></div>
+            </div>
+          </details>
+          <div class="filter-bottom">
+            <div class="result-info" role="status" aria-live="polite">
+              <span id="resultCount"></span> <span id="activeSummary"></span>
+            </div>
+            <button class="link-button" id="resetFilters" type="button">Сбросить фильтры</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <noscript><p>Для работы каталога включите JavaScript в браузере.</p></noscript>
+      </div>
+    </section>
+
+    <section class="viewer-section on-dark" id="viewer" aria-labelledby="viewerTitle" hidden>
+      <div class="wrap viewer-grid">
+        <div class="viewer-copy">
+          <h2 id="viewerTitle">Наряд в объёме</h2>
+          <p>Выберите изделие и вращайте его модель мышью или пальцем. Колесо мыши приближает.</p>
+          <div class="field">
+            <label for="viewerSelect">Изделие</label>
+            <select id="viewerSelect"></select>
+          </div>
+          <label class="check"><input type="checkbox" id="autoRotate"> Вращать автоматически</label>
+        </div>
+        <div>
+          <div class="viewer-stage" id="viewerStage">
+            <div class="viewer-placeholder" id="viewerPlaceholder">
+              <img id="viewerPoster" alt="" width="720" height="900">
+            </div>
+            <model-viewer id="modelViewer" hidden camera-controls shadow-intensity="1" exposure="1" interaction-prompt="none" alt="Объёмная модель выбранного изделия"></model-viewer>
+          </div>
+          <p class="viewer-status" id="viewerStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about-grid">
+        <div>
+          <h2 id="aboutTitle">Новый год<br>в русском стиле</h2>
+          <p>NOËL — каталог новогодней коллекции одежды. У каждого изделия своя карточка: фотографии, материал, состав, цвет и автор.</p>
+          <p>Коллекция пополняется — новые изделия появляются в каталоге сразу после добавления.</p>
+        </div>
+        <ul class="about-points">
+          <li><strong>Карточки с фотографиями</strong><span>Листайте кадры изделия и рассматривайте детали.</span></li>
+          <li><strong>Поиск и фильтры</strong><span>Категория, коллекция, материал, цвет, сезон, год и дизайнер.</span></li>
+          <li><strong>3D-модели</strong><span>Для изделий с моделью — вращение и приближение.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="rushnik" aria-hidden="true"></div>
+  <footer class="site-footer on-dark">
+    <div class="wrap footer-row">
+      <a class="brand" href="#home" aria-label="NOËL — наверх">NOËL</a>
+      <p>Новогодняя коллекция 2026 / 27</p>
+      <a class="footer-link" href="admin.html">Управление каталогом</a>
+    </div>
+  </footer>
+
+  <dialog class="item-dialog" id="itemDialog" aria-labelledby="detailName">
+    <button class="modal-close" type="button" id="closeDialog" aria-label="Закрыть карточку">×</button>
+    <div class="detail-grid">
+      <div class="detail-media" id="detailMedia"></div>
+      <div class="detail-copy">
+        <p class="detail-code" id="detailCode"></p>
+        <h2 id="detailName"></h2>
+        <p class="detail-description" id="detailDescription"></p>
+        <dl class="detail-list" id="detailList"></dl>
+        <div class="detail-actions">
+          <button class="button small" id="detail3D" type="button" hidden>Смотреть в 3D</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
